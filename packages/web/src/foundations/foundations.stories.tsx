@@ -7,7 +7,8 @@ import light from '../../../../tokens/semantic.light.json' with { type: 'json' }
 import typography from '../../../../tokens/typography.json' with { type: 'json' };
 import * as exports from '../index.js';
 
-const meta: Meta = { title: 'Foundations' };
+// 토큰 문서라 컴포넌트 매니페스트(MCP)에서 제외
+const meta: Meta = { title: 'Foundations', tags: ['!manifest'] };
 export default meta;
 
 const names = (group: object) =>
