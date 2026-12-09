@@ -108,7 +108,7 @@ CoworkMotion.easeOvershoot;    // Cubic
 
 ## 0.1 → 0.2 바뀐 점
 
-값을 크게 바꾼 버전이라 배포할 때 `npm version minor`로 올리고 `v0.2.0` 태그를 붙입니다. 시맨틱 토큰 이름과 컴포넌트 API는 아래를 빼고 그대로입니다.
+값을 크게 바꾼 버전이라 minor 버전(`v0.2.0`)으로 배포했습니다. 시맨틱 토큰 이름과 컴포넌트 API는 아래를 빼고 그대로입니다.
 
 | 항목                    | 0.1                                      | 0.2                                                                                                                                                                        |
 | ----------------------- | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -134,14 +134,37 @@ CoworkMotion.easeOvershoot;    // Cubic
 - 값을 바꿀 때는 기존 태그를 옮기지 않고 새 버전 태그(`v0.2.1`, `v0.3.0` 등)를 붙입니다.
 - `v*` 태그는 Repository ruleset으로 갱신과 삭제를 막아 두었습니다.
 
-## npm 배포
+## 배포
 
-배포 전에 npm에 `team-cowork` org가 있어야 합니다(public 패키지는 무료).
+배포 버전의 기준은 git 태그입니다. 버전을 올리는 커밋이나 PR은 만들지 않습니다.
+
+1. `develop` → `main` 릴리즈 PR을 머지합니다.
+2. `main`의 머지 커밋에 다음 버전 태그를 붙여 푸시합니다. 값 · API가 크게 바뀌면 minor, 나머지는 patch를 올립니다.
+   ```sh
+   git checkout main && git pull origin main
+   git tag -a v0.3.0 -m "v0.3.0"
+   git push origin v0.3.0
+   ```
+3. `.github/workflows/publish.yml`이 태그 버전을 `packages/web/package.json`에 적용하고 `@team-cowork/design-system`을 npm에 배포합니다. Actions 탭에서 결과를 확인합니다.
+
+- 태그가 `vX.Y.Z` 형식이 아니거나 `main`에 없는 커밋을 가리키면 배포하지 않습니다.
+- 레포의 `package.json` · `pubspec.yaml` 버전은 손으로 올리지 않으므로 실제 배포 버전과 다를 수 있습니다. 실제 버전은 태그와 npm에서 확인합니다.
+- 앱(Flutter)은 같은 태그를 `ref`로 받습니다.
+
+### 처음 한 번: npm Trusted Publishing 설정
+
+워크플로는 토큰 시크릿 없이 npm Trusted Publishing(OIDC)으로 배포합니다. 패키지가 npm에 한 번 올라간 뒤, `team-cowork` 조직의 권한이 있는 계정으로 설정합니다.
+
+1. npmjs.com → `@team-cowork/design-system` → **Settings** → **Trusted Publisher**에서 **GitHub Actions**를 고릅니다.
+2. Organization or user `team-cowork`, Repository `cowork-design-system`, Workflow filename `publish.yml`을 입력하고 저장합니다.
+
+### 손으로 배포해야 할 때
+
+CI를 쓸 수 없을 때만 `team-cowork` 조직의 Developer 이상 계정으로 직접 배포합니다. `prepublishOnly`가 빌드를 먼저 돌리고, `files`에 따라 `dist`만 올라갑니다.
 
 ```sh
 cd packages/web
-npm version patch   # 값 · API가 크게 바뀌면 minor
-pnpm publish --access public
+npm version 0.3.0 --no-git-tag-version   # 태그와 같은 버전, 커밋하지 않음
+pnpm publish --access public --no-git-checks
+git checkout package.json
 ```
-
-`prepublishOnly`가 빌드를 먼저 돌리고, `files`에 따라 `dist`만 올라갑니다. 앱은 같은 버전으로 `v0.2.0` 같은 git 태그를 붙여 참조합니다.
