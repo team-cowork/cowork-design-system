@@ -1,56 +1,73 @@
 {
   "font": {
-    "family": { "$type": "fontFamily", "$value": ["Inter", "Noto Sans KR"] },
+    "family": {
+      "$type": "fontFamily",
+      "sans": {
+        "$value": ["Pretendard", "Pretendard Variable", "Noto Sans KR"]
+      },
+      "pixel": {
+        "$value": ["Silkscreen"],
+        "$description": "짧은 영문 라벨(NEW, BETA 등) 전용 픽셀 서체. 8px 격자 글꼴이라 16px 배수에서만 또렷하고, 숫자는 모양이 낯설어 쓰지 않는다"
+      }
+    },
     "weight": {
       "$type": "fontWeight",
       "normal": { "$value": 400 },
       "medium": { "$value": 500 },
       "semibold": { "$value": 600 },
-      "bold": { "$value": 700 }
+      "bold": { "$value": 700 },
+      "extrabold": { "$value": 800 }
     }
   },
   "typography": {
     "$type": "typography",
+    "$description": "letterSpacing은 글자 크기 대비 %. fontFamily를 생략하면 sans",
     "display-small": {
       "$value": {
         "fontSize": 26,
         "lineHeight": 35,
-        "fontWeight": "{font.weight.bold}"
+        "fontWeight": "{font.weight.extrabold}",
+        "letterSpacing": -2
       }
     },
     "display-medium": {
       "$value": {
         "fontSize": 28,
         "lineHeight": 38,
-        "fontWeight": "{font.weight.bold}"
+        "fontWeight": "{font.weight.extrabold}",
+        "letterSpacing": -2
       }
     },
     "display-large": {
       "$value": {
         "fontSize": 30,
         "lineHeight": 41,
-        "fontWeight": "{font.weight.bold}"
+        "fontWeight": "{font.weight.extrabold}",
+        "letterSpacing": -2
       }
     },
     "title-small": {
       "$value": {
         "fontSize": 20,
         "lineHeight": 27,
-        "fontWeight": "{font.weight.bold}"
+        "fontWeight": "{font.weight.bold}",
+        "letterSpacing": -1
       }
     },
     "title-medium": {
       "$value": {
         "fontSize": 22,
         "lineHeight": 30,
-        "fontWeight": "{font.weight.bold}"
+        "fontWeight": "{font.weight.bold}",
+        "letterSpacing": -1
       }
     },
     "title-large": {
       "$value": {
         "fontSize": 24,
         "lineHeight": 32,
-        "fontWeight": "{font.weight.bold}"
+        "fontWeight": "{font.weight.bold}",
+        "letterSpacing": -1
       }
     },
     "body-x-small": {
@@ -71,7 +88,7 @@
       "$value": {
         "fontSize": 17,
         "lineHeight": 26,
-        "fontWeight": "{font.weight.medium}"
+        "fontWeight": "{font.weight.semibold}"
       }
     },
     "body-large": {
@@ -128,6 +145,16 @@
         "fontSize": 19,
         "lineHeight": 24,
         "fontWeight": "{font.weight.semibold}"
+      }
+    },
+    "pixel-label": {
+      "$description": "Silkscreen은 8px 격자 글꼴이라 16px(2배)에서 칸이 또렷하다. 숫자에는 쓰지 않는다",
+      "$value": {
+        "fontSize": 16,
+        "lineHeight": 20,
+        "fontWeight": "{font.weight.bold}",
+        "fontFamily": "{font.family.pixel}",
+        "letterSpacing": 4
       }
     }
   }
