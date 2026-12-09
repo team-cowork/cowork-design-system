@@ -1,14 +1,16 @@
 import { type ReactNode, type SVGProps } from 'react';
 
 export interface IconProps extends SVGProps<SVGSVGElement> {
-  /** width/height를 동시에 지정 (기본 24) */
+  /**
+   * width/height를 동시에 지정 (기본 24).
+   * 16 그리드 픽셀 아이콘이라 16·24·32처럼 8의 배수에서만 칸이 또렷하다.
+   */
   size?: number;
 }
 
-/** 공통 SVG 래퍼. 모든 아이콘의 반복 속성(viewBox·stroke·linecap 등)을 한 곳에서 관리. */
+/** 공통 SVG 래퍼. 16 그리드 픽셀 아이콘을 한 가지 색(currentColor)으로 채운다. */
 export function Icon({
   size = 24,
-  strokeWidth = 2,
   children,
   ...props
 }: IconProps & { children: ReactNode }) {
@@ -16,12 +18,9 @@ export function Icon({
     <svg
       width={size}
       height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      viewBox="0 0 16 16"
+      fill="currentColor"
+      shapeRendering="crispEdges"
       aria-hidden
       {...props}
     >
