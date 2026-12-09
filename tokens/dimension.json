@@ -1,39 +1,44 @@
 {
   "spacing": {
     "$type": "dimension",
+    "$description": "4의 배수만 쓴다 (2는 아이콘·배지 안쪽 미세 조정용)",
+    "2": { "$value": 2 },
     "4": { "$value": 4 },
-    "6": { "$value": 6 },
     "8": { "$value": 8 },
-    "10": { "$value": 10 },
     "12": { "$value": 12 },
-    "14": { "$value": 14 },
     "16": { "$value": 16 },
-    "18": { "$value": 18 },
     "20": { "$value": 20 },
     "24": { "$value": 24 },
-    "32": { "$value": 32 }
+    "32": { "$value": 32 },
+    "40": { "$value": 40 },
+    "48": { "$value": 48 }
   },
   "radius": {
     "$type": "dimension",
-    "4": { "$value": 4 },
-    "6": { "$value": 6 },
-    "8": { "$value": 8 },
-    "10": { "$value": 10 },
-    "12": { "$value": 12 },
-    "14": { "$value": 14 },
-    "16": { "$value": 16 },
-    "20": { "$value": 20 },
-    "24": { "$value": 24 }
+    "sm": { "$value": 6 },
+    "md": { "$value": 10 },
+    "lg": { "$value": 16 },
+    "xl": { "$value": 24 },
+    "full": { "$value": 9999 }
+  },
+  "notch": {
+    "$type": "dimension",
+    "$description": "픽셀 노치(계단 모서리) 한 칸 크기. 배지·태그·아바타 같은 작은 요소에 쓴다",
+    "sm": { "$value": 2 },
+    "md": { "$value": 3 },
+    "lg": { "$value": 4 }
   },
   "size": {
     "$type": "dimension",
     "component-small": { "$value": 36 },
     "component-medium": { "$value": 44 },
     "component-large": { "$value": 52 },
-    "icon-x-small": { "$value": 16 },
-    "icon-small": { "$value": 18 },
-    "icon-medium": { "$value": 20 },
-    "icon-large": { "$value": 24 },
-    "icon-container": { "$value": 48 }
+    "icon-small": { "$value": 16 },
+    "icon-medium": { "$value": 24 },
+    "icon-large": { "$value": 32 },
+    "icon-container": { "$value": 48 },
+    "bear-small": { "$value": 32 },
+    "bear-medium": { "$value": 64 },
+    "bear-large": { "$value": 128 }
   }
 }

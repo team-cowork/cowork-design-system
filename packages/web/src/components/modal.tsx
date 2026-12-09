@@ -9,16 +9,19 @@ import { CloseIcon } from '../icons/close-icon.js';
 
 const modal = tv({
   slots: {
-    base: 'm-auto max-h-[85vh] w-[480px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-[20px] bg-surface text-on-surface backdrop:bg-black/55',
+    // dialog(그림자) → frame(계단 테두리) → face(면). clip-path가 box-shadow를 자르므로 그림자는 바깥에 준다.
+    base: 'cw-overlay-in m-auto max-h-[85vh] w-[480px] max-w-[calc(100vw-2rem)] flex-col overflow-visible bg-transparent p-0 text-on-surface pixel-shadow backdrop:bg-cowork-neutral-900/45',
+    frame: 'flex min-h-0 flex-1 flex-col bg-outline-variant p-px pixel-notch',
+    face: 'flex min-h-0 flex-1 flex-col overflow-hidden bg-surface pixel-notch',
     header:
-      'flex shrink-0 items-center justify-between border-b border-outline-variant py-[18px] pr-5 pl-6',
-    title: 'typography-title-small text-on-surface',
+      'flex h-14 shrink-0 items-center justify-between gap-3 border-b border-outline-variant pr-3 pl-5',
+    title: 'typography-label-medium text-on-surface',
     close:
-      'flex size-6 cursor-pointer items-center justify-center text-on-surface-variant hover:text-on-surface',
-    closeIcon: 'size-5',
-    body: 'flex min-h-0 flex-1 [scrollbar-gutter:stable_both-edges] flex-col gap-3 overflow-y-auto px-6 py-5 [&>*]:shrink-0',
+      'flex size-8 cursor-pointer items-center justify-center text-on-surface-variant transition-colors pixel-notch-xs hover:bg-surface-variant hover:text-on-surface focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary',
+    closeIcon: 'size-4',
+    body: 'flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-5 py-5 [&>*]:shrink-0',
     footer:
-      'flex shrink-0 justify-end gap-2.5 border-t border-outline-variant px-6 pt-4 pb-5',
+      'flex shrink-0 justify-end gap-2 border-t border-outline-variant bg-surface-container px-5 py-3',
   },
   variants: {
     open: {
@@ -71,19 +74,23 @@ export function Modal({
       }}
       className={styles.base({ class: className })}
     >
-      <div className={styles.header()}>
-        <h2 className={styles.title()}>{title}</h2>
-        <button
-          type="button"
-          aria-label="닫기"
-          onClick={onClose}
-          className={styles.close()}
-        >
-          <CloseIcon className={styles.closeIcon()} />
-        </button>
+      <div className={styles.frame()}>
+        <div className={styles.face()}>
+          <div className={styles.header()}>
+            <h2 className={styles.title()}>{title}</h2>
+            <button
+              type="button"
+              aria-label="닫기"
+              onClick={onClose}
+              className={styles.close()}
+            >
+              <CloseIcon className={styles.closeIcon()} />
+            </button>
+          </div>
+          {children && <div className={styles.body()}>{children}</div>}
+          {footer && <div className={styles.footer()}>{footer}</div>}
+        </div>
       </div>
-      {children && <div className={styles.body()}>{children}</div>}
-      {footer && <div className={styles.footer()}>{footer}</div>}
     </dialog>
   );
 }

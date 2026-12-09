@@ -1,0 +1,29 @@
+{
+  "duration": {
+    "$type": "duration",
+    "$description": "ms. CLIP STUDIO 애니메이션 12원칙의 타이밍 기준",
+    "instant": { "$value": 80 },
+    "fast": { "$value": 140 },
+    "base": { "$value": 220 },
+    "slow": { "$value": 320 },
+    "character": {
+      "$value": 680,
+      "$description": "곰돌이 상태 전환 (예비 300 + 착지 380)"
+    }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "out": {
+      "$value": [0.2, 0.8, 0.2, 1],
+      "$description": "슬로우 아웃. UI 등장"
+    },
+    "in-out": {
+      "$value": [0.45, 0, 0.55, 1],
+      "$description": "슬로우 인·아웃. 숨쉬기와 루프"
+    },
+    "overshoot": {
+      "$value": [0.34, 1.56, 0.64, 1],
+      "$description": "팔로우 스루. 버튼 복귀·토스트"
+    }
+  }
+}

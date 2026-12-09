@@ -5,7 +5,8 @@
   "packageManager": "pnpm@11.6.0",
   "scripts": {
     "tokens": "node scripts/build-tokens.mjs",
-    "test": "node --test 'scripts/*.test.mjs'",
+    "pixel": "node scripts/build-pixel.mjs",
+    "test": "node --test \"scripts/*.test.mjs\"",
     "build": "pnpm --filter @team-cowork/design-system build",
     "storybook": "pnpm --filter @team-cowork/design-system storybook",
     "format": "prettier --write .",

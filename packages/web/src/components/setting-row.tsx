@@ -4,7 +4,7 @@ import { tv } from 'tailwind-variants';
 
 const settingRow = tv({
   slots: {
-    base: 'flex items-center justify-between gap-4 rounded-xl bg-surface px-4 py-3.5',
+    base: 'flex items-center justify-between gap-4 bg-surface px-4 py-3.5 pixel-notch',
     text: 'flex min-w-0 flex-col gap-0.5',
     label: 'typography-body-medium-strong text-on-surface',
     description: 'typography-subtext-medium text-on-surface-variant',
