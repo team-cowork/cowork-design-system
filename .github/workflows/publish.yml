@@ -1,0 +1,53 @@
+# main에 v* 태그를 푸시하면 태그 버전으로 @team-cowork/design-system을 npm에 배포한다.
+# 레포의 package.json 버전은 손으로 올리지 않는다. 배포 버전의 기준은 태그다.
+# 인증은 npm Trusted Publishing(OIDC)을 쓴다. 토큰 시크릿과 OTP가 필요 없다.
+name: Publish
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  id-token: write # npm Trusted Publishing
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 태그 확인 (vX.Y.Z 형식, main에 있는 커밋)
+        run: |
+          if ! [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::태그는 vX.Y.Z 형식이어야 합니다: $GITHUB_REF_NAME"; exit 1
+          fi
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::$GITHUB_REF_NAME 이 main에 없는 커밋을 가리킵니다"; exit 1
+          fi
+
+      - uses: pnpm/action-setup@v4 # package.json의 packageManager 버전을 쓴다
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: pnpm
+
+      # Trusted Publishing은 npm 11.5.1 이상이 필요하다
+      - run: npm install -g npm@11
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm test
+
+      - name: 태그 버전을 package.json에 적용
+        working-directory: packages/web
+        run: npm version "${GITHUB_REF_NAME#v}" --no-git-tag-version --allow-same-version
+
+      # prepublishOnly가 pnpm build를 먼저 돌린다
+      - name: npm 배포
+        working-directory: packages/web
+        run: npm publish --access public
