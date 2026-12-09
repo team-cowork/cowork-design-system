@@ -2,18 +2,25 @@ import { type ButtonHTMLAttributes, type Ref } from 'react';
 
 import { tv, type VariantProps } from 'tailwind-variants';
 
+import {
+  PIXEL_BUTTON_BASE,
+  PIXEL_FILL,
+  PIXEL_OUTLINE,
+} from '../lib/pixel-button.js';
+
 const iconButton = tv({
-  base: 'inline-flex shrink-0 cursor-pointer items-center justify-center transition-[opacity,background-color] focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40',
+  base: PIXEL_BUTTON_BASE,
   variants: {
     size: {
-      S: 'size-9 rounded-full [&_svg]:size-4',
-      M: 'size-11 rounded-full [&_svg]:size-[18px]',
-      L: 'size-[52px] rounded-full [&_svg]:size-6',
+      S: 'size-9 pixel-notch [&_svg]:size-4',
+      M: 'size-11 pixel-notch [&_svg]:size-6',
+      L: 'size-[52px] pixel-notch [&_svg]:size-6',
     },
     variant: {
-      fill: 'bg-primary text-on-primary hover:opacity-90',
-      border: 'border border-outline text-on-surface hover:bg-surface-variant',
-      clear: 'text-on-surface hover:bg-surface-variant',
+      fill: `${PIXEL_FILL} bg-primary text-on-primary enabled:hover:bg-cowork-red-600`,
+      border: `${PIXEL_OUTLINE} bg-outline text-on-surface enabled:hover:before:bg-surface-container`,
+      clear:
+        'bg-transparent text-on-surface enabled:hover:bg-surface-variant disabled:bg-transparent',
     },
   },
   defaultVariants: { size: 'M', variant: 'fill' },
