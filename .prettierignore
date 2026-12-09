@@ -5,3 +5,4 @@ packages/web/src/styles/tokens.css
 packages/flutter
 .claude
 .agents
+packages/web/src/bear/bear-sprites.ts

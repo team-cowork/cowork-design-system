@@ -9,7 +9,7 @@ export default meta;
 export const Colors: StoryObj = {
   render: () => (
     <div className="flex gap-3">
-      {(['neutral', 'brand', 'green', 'blue', 'amber', 'red'] as const).map(
+      {(['neutral', 'brand', 'bear', 'green', 'amber', 'red'] as const).map(
         (color) => (
           <Badge key={color} color={color}>
             {color}

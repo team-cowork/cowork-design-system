@@ -7,15 +7,15 @@ export type StatusBadgeStatus =
 
 const statusBadge = tv({
   slots: {
-    base: 'inline-flex items-center gap-1.5 rounded-full bg-surface-container py-1 pr-2.5 pl-2 text-[0.6875rem] font-semibold whitespace-nowrap text-on-surface',
-    dot: 'size-2 shrink-0 rounded-full',
+    base: 'inline-flex items-center gap-1.5 bg-surface-variant py-1 pr-2.5 pl-2 typography-subtext-small font-semibold whitespace-nowrap text-on-surface pixel-notch',
+    dot: 'size-2 shrink-0',
   },
   variants: {
     status: {
       planned: { dot: 'bg-on-surface-variant' },
-      inProgress: { dot: 'bg-cowork-blue-500' },
-      done: { dot: 'bg-cowork-green-500' },
-      open: { dot: 'bg-cowork-green-500' },
+      inProgress: { dot: 'bg-secondary' },
+      done: { dot: 'bg-success' },
+      open: { dot: 'bg-success' },
       closed: { dot: 'bg-on-surface-variant' },
     },
   },
@@ -27,6 +27,7 @@ export interface StatusBadgeProps {
   className?: string;
 }
 
+/** 이슈 · PR 상태. 점 대신 픽셀 한 칸(사각형)으로 색을 보여준다. */
 export function StatusBadge({ status, children, className }: StatusBadgeProps) {
   const { base, dot } = statusBadge({ status });
   return (

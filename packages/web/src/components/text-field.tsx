@@ -4,18 +4,27 @@ import { type InputHTMLAttributes, type Ref, useId } from 'react';
 
 import { tv } from 'tailwind-variants';
 
+import {
+  FIELD_FACE,
+  FIELD_FACE_INVALID,
+  FIELD_FACE_VALID,
+  FIELD_FRAME,
+  FIELD_FRAME_INVALID,
+  FIELD_FRAME_VALID,
+} from '../lib/pixel-frame.js';
+
 const textField = tv({
   slots: {
     base: 'flex flex-col gap-2',
     label: 'typography-label-x-small text-on-surface-variant',
-    input:
-      'h-12 w-full rounded-xl border bg-surface px-4 typography-subtext-large text-on-surface placeholder:text-on-surface-variant focus:ring-2 focus:ring-primary/50 focus:outline-none disabled:cursor-not-allowed disabled:opacity-40',
+    frame: FIELD_FRAME,
+    input: `${FIELD_FACE} h-[46px]`,
     error: 'typography-subtext-medium text-error',
   },
   variants: {
     invalid: {
-      true: { input: 'border-error focus:ring-error/50' },
-      false: { input: 'border-outline focus:border-primary' },
+      true: { frame: FIELD_FRAME_INVALID, input: FIELD_FACE_INVALID },
+      false: { frame: FIELD_FRAME_VALID, input: FIELD_FACE_VALID },
     },
   },
 });
@@ -26,6 +35,7 @@ export interface TextFieldProps extends InputHTMLAttributes<HTMLInputElement> {
   ref?: Ref<HTMLInputElement>;
 }
 
+/** 2px 계단 모서리 입력창. 포커스하면 테두리가 빨강으로 바뀌고 안쪽에 연한 링이 생긴다. */
 export function TextField({
   className,
   label,
@@ -47,15 +57,17 @@ export function TextField({
           {label}
         </label>
       )}
-      <input
-        ref={ref}
-        id={inputId}
-        disabled={disabled}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error ? errorId : undefined}
-        className={styles.input()}
-        {...props}
-      />
+      <span className={styles.frame()}>
+        <input
+          ref={ref}
+          id={inputId}
+          disabled={disabled}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? errorId : undefined}
+          className={styles.input()}
+          {...props}
+        />
+      </span>
       {error && (
         <p id={errorId} className={styles.error()}>
           {error}

@@ -15,7 +15,7 @@ const preview: Preview = {
       },
     },
   },
-  initialGlobals: { theme: 'dark' },
+  initialGlobals: { theme: 'light' },
   parameters: { layout: 'fullscreen' },
   decorators: [
     (Story, { globals }) => {
