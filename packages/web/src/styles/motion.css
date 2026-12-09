@@ -1,0 +1,330 @@
+/*
+ * 모션. CLIP STUDIO 애니메이션 12가지 기본 원칙을 기준으로 한다.
+ * https://www.clipstudio.net/kr/animation/12-principles/
+ *
+ * - 곰돌이(StatusBear)는 12원칙을 모두 쓴다. 변형 기준점은 항상 발 아래 중앙(솔리드 드로잉).
+ * - UI는 타이밍 · 슬로우 인/아웃 · 팔로우 스루만 가볍게 쓴다.
+ * - prefers-reduced-motion이면 반복 동작을 모두 끈다.
+ */
+
+@layer components {
+  /* ---------------- StatusBear ---------------- */
+  .cw-bear {
+    display: inline-block;
+    flex: none;
+    vertical-align: middle;
+  }
+  .cw-bear g {
+    transform-box: fill-box;
+  }
+  .cw-bear-rig {
+    transform-origin: 50% 100%;
+  }
+  .cw-bear-tile {
+    transition: fill var(--cowork-duration-base) var(--cowork-easing-out);
+  }
+
+  /* 2차 동작 · 타이밍: 4.2초 중 0.13초만 감는다 */
+  .cw-bear-lids {
+    opacity: 0;
+    animation: cw-bear-blink 4.2s steps(1, end) infinite;
+  }
+  .cw-bear--offline .cw-bear-rig {
+    filter: grayscale(0.9);
+    opacity: 0.72;
+  }
+  .cw-bear--away .cw-bear-z {
+    opacity: 0;
+  }
+  .cw-bear--away .cw-bear-z1 {
+    opacity: 1;
+  }
+
+  /* 숨쉬기: 스쿼시와 스트레치로 부피 유지(가로↑ 세로↓), 슬로우 인/아웃 */
+  .cw-bear--live .cw-bear-rig {
+    animation: cw-bear-breathe 2.6s var(--cowork-easing-in-out) infinite;
+  }
+  .cw-bear--live.cw-bear--offline .cw-bear-rig {
+    animation: none;
+  }
+  /* 방해 금지: 노트북 위 두 앞발이 0.25초 엇갈린다 (오버래핑 액션) */
+  .cw-bear--live.cw-bear--do_not_disturb .cw-bear-paw-l {
+    animation: cw-bear-type 0.5s steps(1, end) infinite;
+  }
+  .cw-bear--live.cw-bear--do_not_disturb .cw-bear-paw-r {
+    animation: cw-bear-type 0.5s steps(1, end) 0.25s infinite;
+  }
+  /* 자리 비움: Z가 곡선을 그리며 한 칸씩 떠오른다 (스트레이트 어헤드) */
+  .cw-bear--live.cw-bear--away .cw-bear-z {
+    opacity: 0;
+    animation: cw-bear-z 2.7s steps(6, end) infinite;
+  }
+  .cw-bear--live.cw-bear--away .cw-bear-z2 {
+    animation-delay: 0.9s;
+  }
+  .cw-bear--live.cw-bear--away .cw-bear-z3 {
+    animation-delay: 1.8s;
+  }
+  /* 축하 일러스트: 점프, 반짝이는 과장해서 130%까지 */
+  .cw-bear--live.cw-bear--celebrate .cw-bear-rig {
+    animation: cw-bear-hop 2.4s infinite;
+  }
+  .cw-bear--live.cw-bear--celebrate .cw-bear-spark {
+    transform-origin: 50% 50%;
+    animation: cw-bear-twinkle 2.4s infinite;
+  }
+  .cw-bear--live.cw-bear--celebrate .cw-bear-s2 {
+    animation-delay: 0.35s;
+  }
+  .cw-bear--live.cw-bear--celebrate .cw-bear-s3 {
+    animation-delay: 0.7s;
+  }
+  .cw-bear--live.cw-bear--celebrate .cw-bear-s4 {
+    animation-delay: 1s;
+  }
+  /* 아이디어: 어둡게 머문 뒤(예비 동작) 켜진다 */
+  .cw-bear--live.cw-bear--idea .cw-bear-bulb {
+    transform-origin: 50% 100%;
+    animation: cw-bear-bulb 1.4s 1 both;
+  }
+  .cw-bear--live.cw-bear--idea .cw-bear-ray {
+    animation: cw-bear-ray 1.6s var(--cowork-easing-in-out) 1.2s infinite;
+  }
+  /* 연출: 상태가 바뀌는 동안에는 효과를 숨기고 착지한 뒤에 시작한다 */
+  .cw-bear--entering .cw-bear-fx {
+    visibility: hidden;
+    animation-play-state: paused !important;
+  }
+
+  /* ---------------- Pixel loader ---------------- */
+  /*
+   * 블록 네 칸이 왼쪽부터 한 칸씩 켜지며 한 칸 올라간다.
+   * 한 번에 한 칸만 움직이고(연출), 칸 단위로 끊어 움직여 픽셀이 흐려지지 않는다(타이밍).
+   */
+  .cw-pixel-loader {
+    --cw-block: 8px;
+    display: inline-flex;
+    align-items: flex-end;
+    gap: calc(var(--cw-block) / 2);
+    height: calc(var(--cw-block) * 2);
+  }
+  .cw-pixel-loader--sm {
+    --cw-block: 4px;
+  }
+  .cw-pixel-loader > i {
+    width: var(--cw-block);
+    height: var(--cw-block);
+    background: var(--cowork-semantic-outline);
+    animation: cw-pixel-loader 1.2s steps(1, end) infinite;
+  }
+  .cw-pixel-loader > i:nth-child(2) {
+    animation-delay: 0.3s;
+  }
+  .cw-pixel-loader > i:nth-child(3) {
+    animation-delay: 0.6s;
+  }
+  .cw-pixel-loader > i:nth-child(4) {
+    animation-delay: 0.9s;
+  }
+
+  /* ---------------- Toast ---------------- */
+  .cw-toast-in {
+    animation: cw-toast-in 0.52s var(--cowork-easing-overshoot) both;
+  }
+
+  /* ---------------- Modal · Dialog ---------------- */
+  /* 아래에서 8px 올라오며 나타난다. 빠르게 시작해 천천히 멈춘다 (슬로우 아웃) */
+  .cw-overlay-in[open] {
+    animation: cw-overlay-in var(--cowork-duration-slow)
+      var(--cowork-easing-out) both;
+  }
+  .cw-overlay-in[open]::backdrop {
+    animation: cw-fade-in var(--cowork-duration-base) var(--cowork-easing-out)
+      both;
+  }
+}
+
+@keyframes cw-overlay-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes cw-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cw-bear-breathe {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.025, 0.975);
+  }
+}
+@keyframes cw-bear-blink {
+  0%,
+  94% {
+    opacity: 0;
+  }
+  95%,
+  97% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes cw-bear-type {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(1px);
+  }
+}
+@keyframes cw-bear-z {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  45% {
+    transform: translate(2px, -3px);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(1px, -7px);
+    opacity: 0;
+  }
+}
+@keyframes cw-bear-twinkle {
+  0% {
+    transform: scale(0);
+  }
+  10% {
+    transform: scale(1.3);
+  }
+  18% {
+    transform: scale(0.88);
+  }
+  26%,
+  70% {
+    transform: scale(1);
+  }
+  82%,
+  100% {
+    transform: scale(0);
+  }
+}
+@keyframes cw-bear-hop {
+  0%,
+  58% {
+    transform: translateY(0) scale(1, 1);
+    animation-timing-function: var(--cowork-easing-in-out);
+  }
+  64% {
+    transform: translateY(0) scale(1.1, 0.88);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  73% {
+    transform: translateY(-4px) scale(0.94, 1.08);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  80% {
+    transform: translateY(0) scale(1.1, 0.9);
+    animation-timing-function: var(--cowork-easing-out);
+  }
+  87% {
+    transform: translateY(0) scale(0.97, 1.03);
+  }
+  93%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+@keyframes cw-bear-bulb {
+  0%,
+  30% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+  62% {
+    transform: scale(0.95);
+  }
+  78%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes cw-bear-ray {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+/* 1.2초 주기 중 0.3초 동안 켜지고 한 칸 올라간다. 네 칸이 0.3초씩 이어진다 */
+@keyframes cw-pixel-loader {
+  0% {
+    background: var(--cowork-semantic-primary);
+    transform: translateY(calc(var(--cw-block) * -1));
+  }
+  25%,
+  100% {
+    background: var(--cowork-semantic-outline);
+    transform: translateY(0);
+  }
+}
+@keyframes cw-toast-in {
+  0% {
+    transform: translateY(14px) scale(0.94);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cw-bear *,
+  .cw-pixel-loader > i,
+  .cw-toast-in,
+  .cw-overlay-in[open],
+  .cw-overlay-in[open]::backdrop {
+    animation: none !important;
+  }
+  .cw-bear--away .cw-bear-z1 {
+    opacity: 1 !important;
+  }
+  /* 움직이지 않을 때는 첫 칸만 켜 둔다 */
+  .cw-pixel-loader > i:first-child {
+    background: var(--cowork-semantic-primary);
+  }
+}

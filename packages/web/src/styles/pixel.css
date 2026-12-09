@@ -1,0 +1,86 @@
+/*
+ * 픽셀 노치: 네 모서리를 한 칸씩 계단으로 깎는다.
+ * 버튼 · 배지 · 태그 · 카운트 · 아바타에 쓴다.
+ * clip-path라 바깥 테두리 · 그림자 · 포커스 링이 잘린다. 포커스를 받는 요소는 포커스를 안쪽(outline-offset 음수)에 그린다.
+ */
+
+/*
+ * 떠 있는 면(메뉴 · 토스트 · 모달 · 다이얼로그)의 그림자.
+ * clip-path는 box-shadow까지 자르므로, 깎인 모양을 따라가는 drop-shadow를 깎는 요소의 부모에 준다.
+ */
+@utility pixel-shadow {
+  filter: drop-shadow(0 1px 1px rgb(19 21 42 / 0.08))
+    drop-shadow(0 10px 14px rgb(19 21 42 / 0.16));
+}
+
+/* 1px 계단. 메뉴 항목 · 세그먼트 칸 · 스위치 손잡이처럼 테두리 없는 작은 요소용 */
+@utility pixel-notch-xs {
+  --cw-n: 1px;
+  clip-path: polygon(
+    var(--cw-n) 0,
+    calc(100% - var(--cw-n)) 0,
+    calc(100% - var(--cw-n)) var(--cw-n),
+    100% var(--cw-n),
+    100% calc(100% - var(--cw-n)),
+    calc(100% - var(--cw-n)) calc(100% - var(--cw-n)),
+    calc(100% - var(--cw-n)) 100%,
+    var(--cw-n) 100%,
+    var(--cw-n) calc(100% - var(--cw-n)),
+    0 calc(100% - var(--cw-n)),
+    0 var(--cw-n),
+    var(--cw-n) var(--cw-n)
+  );
+}
+@utility pixel-notch {
+  --cw-n: var(--cowork-notch-sm);
+  clip-path: polygon(
+    var(--cw-n) 0,
+    calc(100% - var(--cw-n)) 0,
+    calc(100% - var(--cw-n)) var(--cw-n),
+    100% var(--cw-n),
+    100% calc(100% - var(--cw-n)),
+    calc(100% - var(--cw-n)) calc(100% - var(--cw-n)),
+    calc(100% - var(--cw-n)) 100%,
+    var(--cw-n) 100%,
+    var(--cw-n) calc(100% - var(--cw-n)),
+    0 calc(100% - var(--cw-n)),
+    0 var(--cw-n),
+    var(--cw-n) var(--cw-n)
+  );
+}
+
+@utility pixel-notch-md {
+  --cw-n: var(--cowork-notch-md);
+  clip-path: polygon(
+    var(--cw-n) 0,
+    calc(100% - var(--cw-n)) 0,
+    calc(100% - var(--cw-n)) var(--cw-n),
+    100% var(--cw-n),
+    100% calc(100% - var(--cw-n)),
+    calc(100% - var(--cw-n)) calc(100% - var(--cw-n)),
+    calc(100% - var(--cw-n)) 100%,
+    var(--cw-n) 100%,
+    var(--cw-n) calc(100% - var(--cw-n)),
+    0 calc(100% - var(--cw-n)),
+    0 var(--cw-n),
+    var(--cw-n) var(--cw-n)
+  );
+}
+
+@utility pixel-notch-lg {
+  --cw-n: var(--cowork-notch-lg);
+  clip-path: polygon(
+    var(--cw-n) 0,
+    calc(100% - var(--cw-n)) 0,
+    calc(100% - var(--cw-n)) var(--cw-n),
+    100% var(--cw-n),
+    100% calc(100% - var(--cw-n)),
+    calc(100% - var(--cw-n)) calc(100% - var(--cw-n)),
+    calc(100% - var(--cw-n)) 100%,
+    var(--cw-n) 100%,
+    var(--cw-n) calc(100% - var(--cw-n)),
+    0 calc(100% - var(--cw-n)),
+    0 var(--cw-n),
+    var(--cw-n) var(--cw-n)
+  );
+}
